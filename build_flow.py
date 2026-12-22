@@ -536,11 +536,17 @@ svg.addEventListener('mousemove',function(e){
   if(i<0)i=0; if(i>=N)i=N-1;
   if(i!==hv){ hv=i; drawHover(); }
   tip.style.display='block';
-  tip.style.left=(e.clientX+14)+'px'; tip.style.top=(e.clientY+14)+'px';
   tip.innerHTML=D[i]+'<br>当日净买入: '+(F[i]==null?'-':F[i])+' 亿元'+
    '<br>累计净买入: '+C[i]+' 亿元'+
    '<br>持仓金额: '+(Hh[i]==null?'-':Hh[i])+' 亿元'+
    '<br>上证指数: '+(I[i]==null?'-':I[i]);
+  var tw=tip.offsetWidth, th=tip.offsetHeight, gap=14;
+  var tipL=e.clientX+gap, tipT=e.clientY+gap;
+  if(tipL+tw>window.innerWidth-4) tipL=e.clientX-gap-tw;
+  if(tipL<4) tipL=4;
+  if(tipT+th>window.innerHeight-4) tipT=e.clientY-gap-th;
+  if(tipT<4) tipT=4;
+  tip.style.left=tipL+'px'; tip.style.top=tipT+'px';
 });
 svg.addEventListener('mouseleave',function(){tip.style.display='none'; if(hv>=0){hv=-1; drawHover();}});
 
