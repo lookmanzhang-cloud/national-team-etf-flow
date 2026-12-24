@@ -2,8 +2,8 @@ name: 每日自动刷新国家队ETF报表
 
 on:
   schedule:
-    # cron 为 UTC(北京=UTC+8); 每天北京时间 06:00 触发一次
-    - cron: "0 22 * * *"    # 06:00 北京(次日)
+    # cron 为 UTC(北京=UTC+8); 每天北京时间 15:00、22:00 各触发一次
+    - cron: "0 7,14 * * *"  # 15:00 / 22:00 北京
   workflow_dispatch:
 
 permissions:
